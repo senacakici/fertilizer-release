@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with the source study and data."
+title: "Kinetic modelling of enzyme-triggered phosphorus release from lignin nanofertilizers"
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+authors:
+  - family-names: "Çakıcı"
+    given-names: "Sena"
+repository-code: "[GitHub repository URL]"
+references:
+  - type: article
+    title: "Source study (Boarino et al., Biomacromolecules 2026, 27, 3176-3187)"
+    authors:
+      - family-names: Boarino
+        given-names: "[see article]"
+    doi: 10.1021/acs.biomac.5c02594
+  - type: dataset
+    title: "Source data of Boarino et al. 2026 (Zenodo)"
+    authors:
+      - family-names: Boarino
+        given-names: "[see record]"
+    doi: 10.5281/zenodo.19659130

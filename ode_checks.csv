@@ -1,0 +1,7 @@
+model,enzyme,max_abs_diff
+G5 two-step,0.1,1.0635825553606537e-11
+G5 two-step,1.0,1.638689184346731e-11
+G5 two-step,10.0,1.7986057088137386e-11
+G2 Michaelis-Menten (test parameters),0.1,9.343914531001474e-11
+G2 Michaelis-Menten (test parameters),1.0,6.791986417731266e-11
+G2 Michaelis-Menten (test parameters),10.0,6.772016281075821e-11

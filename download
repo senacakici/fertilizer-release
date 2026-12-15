@@ -1,0 +1,21 @@
+# source data are downloaded separately (see data/raw/README.md)
+data/raw/*
+!data/raw/README.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX / pandoc intermediates
+*.aux
+*.log
+*.out
+
+# OS
+.DS_Store
+Thumbs.db
