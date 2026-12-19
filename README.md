@@ -3,7 +3,7 @@
 A reproducible re-analysis of the open data of Boarino et al. (2026), *Biomacromolecules* 27, 3176–3187
 ([doi:10.1021/acs.biomac.5c02594](https://doi.org/10.1021/acs.biomac.5c02594); data
 [doi:10.5281/zenodo.19659130](https://doi.org/10.5281/zenodo.19659130)).
-Prepared by Sena Çakıcı as a computational project for the AGRIPOLYS doctoral position at KTH (Prof. Eva Malmström).
+Prepared by Sena Çakıcı as a computational project for the AGRIPOLYS doctoral position at KTH.
 No new experiments were done: every number comes from the public record and can be regenerated with one command.
 
 ## The question
