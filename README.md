@@ -1,39 +1,151 @@
-# Kinetic modelling of enzyme-triggered phosphorus release from lignin nanofertilizers
+# How fast does a plant enzyme release phosphorus from a lignin nanofertiliser?
 
-A reproducible re-analysis of the open data of Boarino et al. (2026), *Biomacromolecules* 27, 3176–3187
-([doi:10.1021/acs.biomac.5c02594](https://doi.org/10.1021/acs.biomac.5c02594); data
-[doi:10.5281/zenodo.19659130](https://doi.org/10.5281/zenodo.19659130)).
-Prepared by Sena Çakıcı as a computational project for the AGRIPOLYS doctoral position at KTH.
-No new experiments were done: every number comes from the public record and can be regenerated with one command.
+**Sena Çakıcı**
 
-## The question
+## In brief
 
-Lignin nanoparticles cross-linked with sodium tripolyphosphate (TPP) release orthophosphate when acid phosphatase,
-an enzyme secreted by phosphate-starved roots, cleaves the cross-links. The source study reports release curves at
-0, 0.1, 1 and 10 mU mL⁻¹ enzyme but fits no kinetic model. This project asks which rate law describes the curves,
-how release time scales with enzyme activity, and what the curves imply about the rate-limiting steps.
+Plants need phosphorus, but fertiliser often releases it at the wrong time. One idea is to lock phosphorus inside
+tiny particles that open only when they meet an enzyme that hungry roots produce. This project used published data on
+such particles to ask three questions:
 
-## Key results
+1. **Does more enzyme release more phosphorus, or only release it faster?**
+   Faster. At the two higher enzyme levels, release stopped at about the same point: 64–65 % of the phosphorus.
+   Without enzyme, there was practically no release.
+2. **Does ten times more enzyme make release ten times faster?**
+   No. With 100 times more enzyme, release was only about 12 times faster.
+3. **What could explain this?**
+   The data fit best with two steps in a row: one that depends on the enzyme and one that does not. This is a
+   mathematical description; the physical process behind it has not been proven.
 
-![Summary figure](figures/fig_summary.png)
+**The main message:** the enzyme acts as a switch and also affects the speed, but adding more of it helps less and
+less. Something else, possibly in the particle itself, also seems to limit the speed. If so, the particle's design
+could be used to control release.
 
-1. **The extent stays constant; the rate depends on the enzyme.** Release levels off at 64–65 % of total phosphorus
-   at both 1 and 10 mU mL⁻¹; there is no release without enzyme.
-2. **Release is sub-linear in enzyme activity.** The time to half of the plateau falls from 63 h to 26 h to 5 h
-   over a 100-fold increase in activity (log–log slope −0.55, not −1). A rate proportional to activity is rejected
-   (ΔAICc ≈ 50, and still 26–32 without the 1 h point or without weights).
-3. **Two steps in series give the best mathematical fit.** An enzymatic step (k = 0.18 mL mU⁻¹ h⁻¹) followed by an
-   enzyme-independent step (k_d = 0.049 h⁻¹, half-time ≈ 14 h) has 71 % of the Akaike weight. A model-free bound
-   puts the dialysis membrane at ≥ 0.12 h⁻¹, so the slow step is unlikely to be the membrane. **The physical
-   mechanism behind the two steps has not been verified experimentally**: enzyme access to TPP in a swelling,
-   disintegrating particle is a hypothesis consistent with the data, not a demonstrated mechanism.
-4. **Classical release models do not apply mechanistically.** Higuchi is 12.9–14.1 AICc units worse than the best
-   model at every activity; Korsmeyer–Peppas and Weibull exponents describe curve shape only.
-5. **Limits.** The best model leaves systematic residuals (7 of 27 points beyond 2 SD) and fails to extrapolate to
-   an untested activity: calibrated on 1 and 10 mU mL⁻¹, models predict 21–45 % release at 80 h for 0.1 mU mL⁻¹
-   where 52 % was measured.
+No new laboratory experiments were done. All data come from one published study (Boarino et al. 2026).
 
-| Global model (n = 27, shared plateau) | Parameters | RMSE (% of total P) | ΔAICc | Akaike weight |
+## Background
+
+**Lignin** is a natural material that makes wood stiff, and a by-product of paper production. In the original study,
+it was formed into nanoparticles (particles far thinner than a hair) held together by **TPP** (tripolyphosphate), a
+small molecule that contains phosphorus. TPP therefore does two jobs: it holds the particle together and it is the
+fertiliser.
+
+When a plant lacks phosphorus, its roots release an enzyme called **acid phosphatase**. This enzyme cuts TPP and sets
+phosphate free, the form of phosphorus that plants can take up. In principle, the particle then feeds the plant when
+the plant asks for it.
+
+The original study measured this release at four enzyme levels but did not describe it with a mathematical model. This
+project adds that step, because a model can show what controls the speed.
+
+| Term | Meaning in this project |
+|---|---|
+| Enzyme activity (mU/mL) | How much working enzyme is present; the levels tested were 0, 0.1, 1 and 10 |
+| Release | The share of all phosphorus in the particles that has come out |
+| Plateau | The level at which release stops rising |
+| Time to half of the plateau | The time needed to reach half of that final level; used here to compare speeds |
+| Kinetic model | An equation that describes how release changes with time |
+
+## What was done
+
+1. **Collected the data.** The published measurements cover four enzyme levels at nine times, from 0 to 80 hours. Each
+   value is the average of three experiments.
+2. **Converted the values to a share of the total phosphorus,** so that all curves can be compared directly.
+3. **Compared the speeds without any model,** using the time to half of the plateau.
+4. **Tested equations.** Five standard release equations were fitted to each curve, and six models were fitted to all
+   enzyme levels together. A statistical score that penalises unnecessary complexity was used to choose between them.
+5. **Checked the reliability of the findings:** the fits were repeated with different settings, and each enzyme level
+   was predicted from the other two.
+
+## Results
+
+![Phosphorus release at three enzyme levels, and how the speed depends on the enzyme](figures/fig_summary.png)
+
+*Left: phosphorus released over time at three enzyme levels; symbols are measurements with their spread, lines are the
+two-step model. Right: time to half of the plateau; lower means faster. The dotted line shows what would be expected if
+ten times more enzyme made release ten times faster. The vertical bars show the time between the two measurements
+around each point.*
+
+### 1. The enzyme starts the release and sets its speed, but not the final amount
+
+| Enzyme activity | Time to half of the plateau | Released after 80 hours |
+|---|---|---|
+| 0 mU/mL | no release | about 0 % |
+| 0.1 mU/mL | 63 hours | 52 %, still rising |
+| 1 mU/mL | 26 hours | 63 % |
+| 10 mU/mL | about 5 hours | 67 % |
+
+At 1 and 10 mU/mL, release levelled off at an average of 64–65 %. About one third of the phosphorus stayed behind
+during the test. The value of 5 hours is the least certain, because no measurements were made between 4 and 24 hours.
+
+### 2. More enzyme helps less and less
+
+If the speed simply followed the amount of enzyme, 100 times more enzyme would make release 100 times faster. It was
+only about 12 times faster. Models that assume a simple proportional link fit the data clearly worse, whichever
+fitting settings were used.
+
+### 3. A two-step model describes the data best
+
+In the best model, the enzyme first does its work, and then a second, slower step follows that does not depend on the
+enzyme. This second step has a half-time of about 14 hours. When there is little enzyme, the first step is slow; when
+there is plenty, the second step sets the pace.
+
+- The model received 71 % of the statistical support among the six models tested. It is the best of these, not a
+  perfect one: it underestimates the early release at the highest enzyme level.
+- The second step is probably not caused by the membrane used in the experiment, since phosphate crossed it faster
+  than that.
+- One possible explanation is that the enzyme needs time to reach the TPP inside the particle. This is an idea to
+  test, not a result.
+
+### 4. Common release equations should be used with care
+
+Equations such as Higuchi and Korsmeyer–Peppas are often used to explain how a substance leaves a particle. They assume
+that the particle stays intact, but these particles fall apart as the enzyme works. The Higuchi equation fitted
+poorly at every enzyme level. The others can describe the shape of a curve, but not its cause.
+
+### 5. The models cannot predict untested enzyme levels reliably
+
+When the lowest enzyme level was left out, the models predicted 21–45 % release after 80 hours, while the measured
+value was 52 %. Predicting the middle level from the other two worked better, with a typical error of 6–7 percentage
+points. The models should therefore be used only within the tested range.
+
+## What the results do not show
+
+- **They do not prove how the particle releases phosphorus.** The two steps are a mathematical description.
+- **They do not show what happens in soil or with living plants.** The data come from a laboratory test in liquid.
+- **They rest on few data:** one type of particle, three active enzyme levels, and only averages and spreads instead
+  of the individual experiments.
+- **Some quantities were not measured,** including the exact speed of the membrane and how fast the enzyme cuts TPP
+  itself.
+
+## Why it matters and what comes next
+
+A fertiliser that releases phosphorus when roots ask for it could reduce waste. If the slow step does belong to the
+particle, its speed could be adjusted through the design of the material, which is the link to AGRIPOLYS. The next
+experiments should:
+
+- measure how fast free phosphate crosses the membrane on its own;
+- test more enzyme levels, from 0.03 to 30 mU/mL, and add measurements at 2, 8 and 12 hours;
+- compare particles of different sizes or with different amounts of cross-linking;
+- find out in what form the remaining third of the phosphorus stays in the particles.
+
+## Read more
+
+- [One-page summary](reports/research_summary.pdf)
+- [Technical report](reports/technical_report.pdf), with methods and statistics
+- [Notebook](notebooks/fertilizer_release_analysis.ipynb), with code and results together
+- [Detailed notes](docs/): literature, data and modelling
+
+---
+
+## For technical readers
+
+<details>
+<summary><b>Model comparison</b></summary>
+
+All models were fitted to 27 points with one shared plateau. E is the enzyme activity. A lower RMSE (typical error) and
+a lower ΔAICc are better.
+
+| Model | Parameters | RMSE (% of total P) | ΔAICc | Akaike weight |
 |---|---|---|---|---|
 | G1 rate ∝ E | 2 | 11.3 | 49.9 | 0.00 |
 | G2 Michaelis–Menten | 3 | 11.3 | 52.7 | 0.00 |
@@ -42,99 +154,63 @@ how release time scales with enzyme activity, and what the curves imply about th
 | **G5 two-step (enzymatic → enzyme-independent)** | 3 | 6.3 | **0** | **0.71** |
 | G6 two-pool (reduces to G5) | 4 | 6.3 | 3.0 | 0.16 |
 
-Full write-up: [`reports/technical_report.pdf`](reports/technical_report.pdf) (3 pages) and
-[`reports/research_summary.pdf`](reports/research_summary.pdf) (1 page).
+For G5, k = 0.18 mL mU⁻¹ h⁻¹ and k_d = 0.049 h⁻¹. In this model, 7 of the 27 points lie more than 2 SD from the curve,
+and the plateau is overestimated (0.71 against 0.65). The full methods are in the
+[technical report](reports/technical_report.pdf).
 
-## Repository layout
+</details>
 
-```
-run_analysis.py                 one command: raw data -> every table and figure
-src/release_kinetics/
-    data.py                     loading, constants of the experiment, mass balance
-    models.py                   single-curve and global rate laws (analytic solutions)
-    fitting.py                  weighted least squares, AICc, standard errors, Akaike weights
-    analysis.py                 fits, validation, bootstrap, inverse problem, ODE cross-checks
-    figures.py                  report figures
-notebooks/
-    fertilizer_release_analysis.ipynb   annotated walk-through of the whole analysis, executed
-data/
-    raw/                        put the unzipped Zenodo record here (not redistributed)
-    processed/                  tidy release data, DLS and zeta summaries, model-free time scales
-    results/                    fit, validation and inverse-problem tables (one CSV per analysis)
-figures/                        PNG figures (400 dpi)
-reports/                        technical report, one-page summary, Markdown sources and build script
-docs/                           working notes of each project stage (feasibility, literature, data, modelling)
-```
+<details>
+<summary><b>Run the analysis again</b></summary>
 
-## Installation
+The analysis was checked with Python 3.13 and the package versions in `requirements.txt`.
 
-Python 3.10 or newer. The analysis was run and checked with Python 3.13 and the versions pinned in
-`requirements.txt`.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-## Data
-
-The source data are not redistributed here because the Zenodo record states no license. Download the archive from
-[doi:10.5281/zenodo.19659130](https://doi.org/10.5281/zenodo.19659130) and unzip it so that this file exists:
+**1. Get the data.** The original files are not included here, because their Zenodo record states no licence. Download
+them from [doi:10.5281/zenodo.19659130](https://doi.org/10.5281/zenodo.19659130) and unzip them so that this file
+exists:
 
 ```
 data/raw/Zenodo/Figure 4_P release/Figure 4B_P release.xlsx
 ```
 
-The analysis also reads `Figure 5_size distribution/` (DLS) and `Figure S2_Z potential/` (zeta potential).
-See [`data/raw/README.md`](data/raw/README.md).
+More details are in [`data/raw/README.md`](data/raw/README.md).
 
-## Reproduce
+**2. Run the scripts.**
 
 ```bash
-python run_analysis.py                          # or: python run_analysis.py --zenodo PATH/TO/Zenodo
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python run_analysis.py        # all tables and figures (about 10 seconds); or add --zenodo PATH/TO/Zenodo
 jupyter nbconvert --to notebook --execute --inplace notebooks/fertilizer_release_analysis.ipynb
-bash reports/build_reports.sh                   # optional: rebuild the PDFs (needs pandoc and XeLaTeX)
 ```
 
-`run_analysis.py` rewrites `data/processed/`, `data/results/` and `figures/` in about 10 seconds (8 s on the test machine).
-The bootstrap uses a fixed seed (20261214), so a rerun gives the same numbers. The notebook can also be opened
-interactively (`pip install jupyterlab`, then `jupyter lab`); set `ZENODO_DIR` if the data are elsewhere.
+If the data are in another folder, set `ZENODO_DIR` before running the notebook. The simulations use a fixed seed, so
+a rerun gives the same numbers. The reports are built with `reports/build_reports.sh` (pandoc and XeLaTeX).
 
-## Methods in brief
+</details>
 
-- **Data and normalisation.** Means and SDs (n = 3 experiments) at nine times, 0–80 h. Release is expressed as the
-  fraction of total particle phosphorus (6 mg × 11.13 wt % P = 21.56 µmol; 20.93 µM at full release over 1.03 L),
-  not normalised to each curve's maximum. 1000-point curves stored beside the data in the workbook are of unstated
-  origin and were excluded.
-- **Fitting.** Weighted least squares with SDs floored at the noise of the enzyme-free control (0.38 µM);
-  multi-start optimisation; asymptotic standard errors; model selection by AICc and Akaike weights.
-- **Models.** Zero-order, first-order, Higuchi, Korsmeyer–Peppas (F ≤ 0.6) and Weibull per curve, used as benchmarks
-  and shape descriptors. Six global models sharing one plateau across enzyme levels (table above).
-- **Validation.** Residual analysis; refits without the 1 h point and without weights; parametric bootstrap
-  (1000 refits); leave-one-activity-out prediction; a model-free lower bound on the membrane rate; a profile of the
-  accessible pool in G6; analytic solutions checked against numerical integration (maximum difference 9 × 10⁻¹¹).
-- **Inverse problem.** Enzyme activity needed for a target half-plateau time, within the tested range only:
-  24 h needs 0.6–1.1 mU mL⁻¹, 48 h needs 0.14–0.21 mU mL⁻¹.
+<details>
+<summary><b>Folder structure</b></summary>
 
-## Strengths and limitations
+| Path | Content |
+|---|---|
+| `data/raw/` | Instructions for downloading the original data |
+| `data/processed/` | Cleaned release data and particle measurements |
+| `data/results/` | Result tables behind the numbers in this README |
+| `src/release_kinetics/` | Analysis code |
+| `run_analysis.py` | One script that runs the whole analysis |
+| `figures/` | Figures |
+| `notebooks/` | Executed notebook |
+| `reports/` | Technical report and one-page summary |
+| `docs/` | Detailed notes for each stage |
 
-Strengths: the mass balance matches the source paper; the rejection of proportional scaling holds under every
-weighting tested; every number is regenerated from the public record by one script with fixed seeds; analytic
-solutions are verified numerically.
+</details>
 
-Limitations: only means and SDs are deposited, so replicate-level uncertainty is approximated; three active enzyme
-levels and one formulation; a 4–24 h sampling gap; the best model misfits early release at 10 mU mL⁻¹ and
-overestimates the plateau (0.71 vs 0.65); extrapolation to new activities is unreliable; the membrane rate and the
-enzyme's turnover on TPP (activity units are defined on p-nitrophenyl phosphate) were not measured; G5 and G6 cannot
-be told apart with these data. The best-fitting model is a mathematical description: no experiment here or in the
-source study identifies the physical processes behind its two steps.
+## Data, licence and citation
 
-## Citation
-
-If you use this code, cite the source study and data (above) and this repository (see `CITATION.cff`).
-
-## License
-
-Code: MIT (see `LICENSE`). The derived tables in `data/processed/` and `data/results/` are computed from the
-Boarino et al. (2026) record, which states no license; cite the source when reusing them.
+- **Original study:** Boarino et al. *Biomacromolecules* 27, 3176–3187 (2026).
+  [doi:10.1021/acs.biomac.5c02594](https://doi.org/10.1021/acs.biomac.5c02594).
+- **Data:** [doi:10.5281/zenodo.19659130](https://doi.org/10.5281/zenodo.19659130). The record states no licence, so
+  the original files are not redistributed. The tables in `data/processed/` and `data/results/` are calculated from
+  them; please cite the original study when using them.
+- **Code:** MIT licence ([`LICENSE`](LICENSE)). To cite this project, use [`CITATION.cff`](CITATION.cff).
